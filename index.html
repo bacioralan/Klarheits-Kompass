@@ -691,7 +691,7 @@
     { id:'sexualitaet',   label:'Sexualität',            value:5 },
     { id:'emotional',     label:'Emotionale Fitness',    value:5 },
     { id:'spiritualitaet',label:'Spiritualität',         value:5 },
-    { id:'beitrag',       label:'Lebenseinstellung, Beitrag, Feiern', short:['Lebens-','einstellung,','Beitrag, Feiern'], value:5 },
+    { id:'beitrag',       label:'Lebenseinstellung & Beitrag', short:['Lebens-','einstellung &','Beitrag'], value:5 },
     { id:'organisation',  label:'Organisation & Zeit',   value:5 },
     { id:'beruf',         label:'Beruf & Karriere',      value:5 }
   ];
@@ -955,8 +955,8 @@
       ctx.textAlign = ca<-0.3?'right':(Math.abs(ca)<0.3?'center':'left');
       const ty = ly + (Math.sin(a)>0.3?14:(Math.sin(a)<-0.3?-2:5));
       if(DATA[i].short){
-        ctx.fillText('Lebenseinstellung,', lx, ty-4);
-        ctx.fillText('Beitrag, Feiern', lx, ty+22);
+        ctx.fillText('Lebenseinstellung &', lx, ty-4);
+        ctx.fillText('Beitrag', lx, ty+22);
       } else { ctx.fillText(DATA[i].label, lx, ty); }
     }
 
