@@ -691,7 +691,7 @@
     { id:'sexualitaet',   label:'Sexualität',            value:5 },
     { id:'emotional',     label:'Emotionale Fitness',    value:5 },
     { id:'spiritualitaet',label:'Spiritualität',         value:5 },
-    { id:'beitrag',       label:'Beitrag & Feiern',      value:5 },
+    { id:'beitrag',       label:'Lebenseinstellung, Beitrag, Feiern', short:['Lebens-','einstellung,','Beitrag, Feiern'], value:5 },
     { id:'organisation',  label:'Organisation & Zeit',   value:5 },
     { id:'beruf',         label:'Beruf & Karriere',      value:5 }
   ];
@@ -747,7 +747,9 @@
 
     const chip = document.createElement('div');
     chip.className = 'label-chip';
-    chip.textContent = d.label;
+    if(d.short){
+      d.short.forEach((t,k)=>{ if(k) chip.appendChild(document.createElement('br')); chip.appendChild(document.createTextNode(t)); });
+    } else { chip.textContent = d.label; }
     chip.dataset.index = i;
     labelLayer.appendChild(chip);
   });
@@ -902,6 +904,11 @@
     const c = classify();
     const weak = twoWeakest();
 
+    // Schrift verkleinern, bis der Text in die Breite passt
+    const fit = (txt, weight, size, max)=>{
+      do { ctx.font = weight+' '+size+'px Inter, sans-serif'; size -= .5; } while(ctx.measureText(txt).width > max && size > 12);
+    };
+
     ctx.textAlign='left';
     ctx.fillStyle=CLR.sage; ctx.font='700 24px Poppins, Inter, sans-serif';
     ctx.fillText('KLARHEITS-KOMPASS', 80, 96);
@@ -946,7 +953,11 @@
       const a=(-90+i*(360/N))*Math.PI/180, lr=RO+40, lx=cx+lr*Math.cos(a), ly=cy+lr*Math.sin(a), ca=Math.cos(a);
       ctx.fillStyle = weak.indexOf(i)>=0?CLR.rust:CLR.soft;
       ctx.textAlign = ca<-0.3?'right':(Math.abs(ca)<0.3?'center':'left');
-      ctx.fillText(DATA[i].label, lx, ly + (Math.sin(a)>0.3?14:(Math.sin(a)<-0.3?-2:5)));
+      const ty = ly + (Math.sin(a)>0.3?14:(Math.sin(a)<-0.3?-2:5));
+      if(DATA[i].short){
+        ctx.fillText('Lebenseinstellung,', lx, ty-4);
+        ctx.fillText('Beitrag, Feiern', lx, ty+22);
+      } else { ctx.fillText(DATA[i].label, lx, ty); }
     }
 
     ctx.textAlign='left';
@@ -957,7 +968,7 @@
       const x = col===0?80:560, y = 1050 + row*46;
       const isW = weak.indexOf(i)>=0;
       ctx.beginPath(); ctx.arc(x+6,y-7,6,0,Math.PI*2); ctx.fillStyle=isW?CLR.rust:CLR.sage; ctx.fill();
-      ctx.textAlign='left'; ctx.fillStyle=isW?CLR.rust:CLR.ink; ctx.font=(isW?'700':'500')+' 22px Inter, sans-serif';
+      ctx.textAlign='left'; ctx.fillStyle=isW?CLR.rust:CLR.ink; fit(DATA[i].label, isW?'700':'500', 22, 345);
       ctx.fillText(DATA[i].label, x+22, y);
       ctx.textAlign='right'; ctx.fillStyle=isW?CLR.rust:CLR.sage; ctx.font='700 22px Inter, sans-serif';
       ctx.fillText(String(DATA[i].value), x+400, y);
@@ -965,13 +976,14 @@
 
     ctx.textAlign='left';
     const strong = twoStrongest();
-    ctx.font='700 22px Inter, sans-serif';
     if(strong.length){
-      ctx.fillStyle=CLR.sage;
-      ctx.fillText(strongLabel(strong) + ':  ' + namesFor(strong).join('  ·  '), 80, 1300);
+      const st = strongLabel(strong) + ':  ' + namesFor(strong).join('  ·  ');
+      ctx.fillStyle=CLR.sage; fit(st, '700', 22, 920);
+      ctx.fillText(st, 80, 1300);
     }
-    ctx.fillStyle=CLR.rust;
-    ctx.fillText('Braucht jetzt Aufmerksamkeit:  ' + namesFor(weak).join('  ·  '), 80, 1338);
+    const wt = 'Braucht jetzt Aufmerksamkeit:  ' + namesFor(weak).join('  ·  ');
+    ctx.fillStyle=CLR.rust; fit(wt, '700', 22, 920);
+    ctx.fillText(wt, 80, 1338);
     ctx.fillStyle=CLR.foot; ctx.font='400 20px Inter, sans-serif';
     ctx.fillText('Klarheits-Kompass · Alan Bacior Coaching', 80, 1388);
 
