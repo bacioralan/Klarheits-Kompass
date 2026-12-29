@@ -297,7 +297,8 @@
   }
   .gate h3{
     font-family:var(--font-display);
-    font-size:20px;
+    line-height:1.25;
+    font-size:clamp(21px,4vw,25px);
     font-weight:700;
     margin:0 0 14px;
   }
@@ -310,18 +311,43 @@
   .gate-lead{ margin-bottom:12px; }
   .gate-list{
     list-style:none;
-    margin:0 0 18px;
+    margin:0 0 22px;
     padding:0;
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:16px;
   }
   .gate-list li{
     position:relative;
-    padding-left:28px;
+    padding-left:30px;
     font-size:14.5px;
-    color:var(--cream);
-    font-weight:500;
+    color:var(--cream-soft);
+  }
+  .gate-list strong{
+    display:block;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:15.5px;
+    color:#fff;
+    margin-bottom:2px;
+  }
+  .gate-top{display:grid;grid-template-columns:1fr;}
+  .gate-visual{position:relative;height:214px;margin:4px 0 24px;}
+  .gate-visual img{
+    position:absolute;
+    left:50%; top:0;
+    width:142px;height:auto;
+    border-radius:6px;
+    box-shadow:0 10px 26px rgba(30,38,26,.34);
+  }
+  .gate-visual img:first-child{transform:translateX(-18%) rotate(7deg);}
+  .gate-visual img:last-child{transform:translateX(-82%) rotate(-4deg);}
+  @media (min-width:700px){
+    .gate-top{grid-template-columns:1fr 218px;column-gap:28px;}
+    .gate-visual{grid-column:2;grid-row:1 / span 2;height:auto;margin:14px 0 0;}
+    .gate-visual img{width:168px;}
+    .gate-visual img:first-child{left:auto;right:-4px;top:74px;transform:rotate(7deg);}
+    .gate-visual img:last-child{left:0;transform:rotate(-4deg);}
   }
   .gate-list li::before{
     content:"✓";
@@ -362,8 +388,8 @@
     text-align:center;
   }
   .btn-primary:hover{background:#526249;}
-  .gate .btn-primary,.call-cta .btn-primary{background:var(--paper);color:var(--ink);}
-  .gate .btn-primary:hover,.call-cta .btn-primary:hover{background:var(--eggshell);}
+  .gate .btn-primary,.call-cta .btn-primary{background:#EDC59B;color:var(--ink);}   /* Sonne aus den Reels */
+  .gate .btn-primary:hover,.call-cta .btn-primary:hover{background:#F3D3B0;}
   .btn-primary:active{transform:scale(.98);}
   .btn-primary[disabled]{opacity:.6;cursor:progress;}
   .gate-fineprint a{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -605,20 +631,27 @@
     <ul class="slider-list" id="sliderList"></ul>
 
     <div class="gate" id="gateSection">
-      <h3>Was bedeutet dein Ergebnis?</h3>
-      <p class="gate-lead">Trag deine E-Mail-Adresse ein und du siehst sofort:</p>
-      <ul class="gate-list">
-        <li>welche Lebensbereiche bei dir schon gut laufen</li>
-        <li>welche zwei Bereiche jetzt deine Aufmerksamkeit brauchen</li>
-        <li>dein Rad des Lebens als Bild zum Speichern</li>
-      </ul>
-      <p>Zusätzlich bekommst du per E-Mail die <strong>Blanko-Version des Klarheits-Kompass Workbooks</strong>. Damit schaust du dir deine zwei Bereiche in Ruhe genauer an und legst deinen nächsten Schritt fest.</p>
+      <div class="gate-top">
+        <div class="gate-text">
+          <h3>Hol dir deine Auswertung und dein kostenfreies Workbook</h3>
+          <p class="gate-lead">Dein Rad ist ausgefüllt. Sag mir, wohin ich dir das Workbook schicken darf, dann bekommst du:</p>
+        </div>
+        <div class="gate-visual" aria-hidden="true">
+          <img src="img/workbook-rad.jpg" alt="" width="496" height="702" loading="lazy">
+          <img src="img/workbook-cover.jpg" alt="" width="496" height="702" loading="lazy">
+        </div>
+        <ul class="gate-list">
+          <li><strong>Deine ausführliche Auswertung</strong>Du siehst, was bei dir schon gut läuft und welche zwei Bereiche dich jetzt brauchen.</li>
+          <li><strong>Dein kostenfreies Workbook</strong>16 Seiten, mit denen du deine zwei Bereiche in Ruhe anschaust und einen Plan für die nächsten 30 Tage machst. Kommt per E-Mail, auch zum Ausdrucken.</li>
+          <li><strong>Dein Rad des Lebens als Bild</strong>Speichere es ab und schau in ein paar Monaten, was sich verändert hat.</li>
+        </ul>
+      </div>
       <form class="gate-form" id="gateForm" novalidate>
         <input class="gate-input" type="text" id="gateName" name="firstName" placeholder="Dein Vorname" autocomplete="given-name" required>
         <input class="gate-input" type="email" inputmode="email" id="gateEmail" name="email" placeholder="deine@email.de" autocomplete="email" required>
         <span class="gate-error" id="gateError">Bitte trag eine gültige E-Mail-Adresse ein.</span>
-        <button class="btn-primary" type="submit" id="gateSubmit">Mein Ergebnis anzeigen</button>
-        <span class="gate-fineprint">Dein Ergebnis erscheint sofort auf dieser Seite. Mit dem Klick meldest du dich für meine E-Mails an: Du bekommst das Workbook und danach Impulse und Angebote rund um mein Coaching. Kein Spam, und abmelden kannst du dich jederzeit mit einem Klick am Ende jeder Mail. Mehr dazu in der <a href="https://www.alanbacior.de/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+        <button class="btn-primary" type="submit" id="gateSubmit">Auswertung &amp; Workbook holen</button>
+        <span class="gate-fineprint">Deine Auswertung erscheint sofort auf dieser Seite. Mit dem Klick meldest du dich für meine E-Mails an: Du bekommst das Workbook und danach Impulse und Angebote rund um mein Coaching. Kein Spam, und abmelden kannst du dich jederzeit mit einem Klick am Ende jeder Mail. Mehr dazu in der <a href="https://www.alanbacior.de/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
       </form>
     </div>
 
@@ -1135,7 +1168,7 @@
     document.getElementById('gateName').value = '';
     document.getElementById('gateEmail').value = '';
     gateSubmit.disabled = false;
-    gateSubmit.textContent = 'Mein Ergebnis anzeigen';
+    gateSubmit.textContent = 'Auswertung & Workbook holen';
     document.getElementById('wheelWrap').scrollIntoView({behavior:'smooth', block:'start'});
   });
 
